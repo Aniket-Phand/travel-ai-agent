@@ -1,0 +1,14 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: ai-agent-backend
+  config:
+    import: optional:file:.env[.properties]
+  ai:
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY}
+        chat:
+          model: ${CHAT_MODEL:gemini-3.5-flash-lite}
