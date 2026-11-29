@@ -37,3 +37,7 @@ build/
 .env.*
 *.env
 !.env.example
+
+### Frontend (React / Vite) ###
+node_modules/
+dist/
