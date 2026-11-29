@@ -1,7 +1,9 @@
 package com.substring.agent.backend.service;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.stereotype.Service;
+
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -10,11 +12,11 @@ public class ChatService {
 
     private final ChatClient chatClient;
 
-    public String chat(String query) {
-        // Using the chatClient to send the query and get a Response
+    public String chat(String query, String conversationId) {
         return chatClient
             .prompt()
             .user(query)
+            .advisors(advisor -> advisor.param(ChatMemory.CONVERSATION_ID, conversationId))
             .call()
             .content();
     }
