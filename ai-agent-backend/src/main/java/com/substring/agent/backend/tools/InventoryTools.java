@@ -46,4 +46,6 @@ public class InventoryTools {
         System.out.println("Calling listAllProducts Tool");
         return stock.keySet();
     }
+
+    
 }
